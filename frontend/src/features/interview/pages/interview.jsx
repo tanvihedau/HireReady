@@ -1,5 +1,6 @@
 import React from "react";
 import "../style/interview.scss";
+import { useInterview } from "../hooks/useInterview";
 
 const NAV_ITEMS = [
   {
@@ -104,8 +105,12 @@ const RoadMapDay = () => (
     </ul>
   </div>
 );
-
+// main component
 const Interview = () => {
+  const [activeNav, setActiveNav] = React.useState("technical");
+  const {report} = useInterview();
+
+  const scoreColor = report?.matchScore > 80 ? "score--high" : report?.matchScore > 60 ? "score--medium" : "score--low"
   return (
     <div className="interview-page">
       <div className="interview-layout">
@@ -157,8 +162,8 @@ const Interview = () => {
         <aside className="interview-sidebar">
           <div className="match-score">
             <p className="match-score__label">Match Score</p>
-            <div className="match-score__ring score--high">
-              <span className="match-score__value">85</span>
+            <div className={`match-score__ring ${scoreColor}`}>
+              <span className="match-score__value">{report?.matchScore}</span>
               <span className="match-score__pct">%</span>
             </div>
             <p className="match-score__sub">Strong match for this role</p>

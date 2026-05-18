@@ -16,8 +16,8 @@ matchScore:z.number().describe("a score between 0 and 100 indicating how well th
         answer:z.string().describe("How to answer thsi question, what points to cover, what approach to take etc.")
 })).describe("technical questions that can be asked in the interview along with their intention and how to answer them"),
 
-behaviouralQuestions : z.array(z.object({
-     question : z.string().describe("The technical question that can be asked in the interview"),
+behavioralQuestions : z.array(z.object({
+     question : z.string().describe("The behavioral question that can be asked in the interview"),
         intention:z.string().describe("The intention of interviewer behind asking this question"),
         answer:z.string().describe("How to answer thsi question, what points to cover, what approach to take etc.")
 })).describe(" behavioral questions that can be asked in the interview along with their intention and how to answer them"),
@@ -56,9 +56,9 @@ You MUST respond ONLY with a JSON object in EXACTLY this structure, no other fie
       "answer": "<how to answer, what points to cover>"
     }
   ],
-  "behaviouralQuestions": [
+  "behavioralQuestions": [
     {
-      "question": "<behavioural question>",
+      "question": "<behavioral question>",
       "intention": "<why interviewer asks this>",
       "answer": "<how to answer, what points to cover>"
     }
