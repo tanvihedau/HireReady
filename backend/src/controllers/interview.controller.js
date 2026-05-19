@@ -1,5 +1,5 @@
-const pdfParse = require("pdf-parse")
-const generateInterviewReport = require("../services/ai.service")   
+ const pdfParse = require("pdf-parse")
+const {generateInterviewReport, generateResumePdf} = require("../services/ai.service")   
 const jobReportModel = require("../models/jobReport.model")
 
 
@@ -8,7 +8,7 @@ const jobReportModel = require("../models/jobReport.model")
  
  */
 async function generateInterviewReportController(req, res){
-
+   
 const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
 const { selfDescription, jobDescription, title }= req.body
 
@@ -20,7 +20,7 @@ const interviewReportByAi = await generateInterviewReport({
 
 })
 const jobReport =await jobReportModel.create({
-    user : req.user._id,
+    user : req.user._id,    
     resume : resumeContent.text,
    
     selfDescription,
@@ -62,5 +62,10 @@ async function getAllInterviewReportsController(req, res){
         jobReports
     })
 }
+
+/**
+ * @description controller to generate resume pdf based on user input and return the pdf buffer to the client
+ */
+
 
 module.exports = { generateInterviewReportController, getInterviewReportByIdController, getAllInterviewReportsController }

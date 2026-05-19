@@ -24,7 +24,7 @@ if (!context) {
             setLoading(false)
         }
 
-        return response.jobReport
+        return response.jobReports
     }
 
     const getReportById = async (interviewId) => {
@@ -38,7 +38,7 @@ if (!context) {
         } finally {
             setLoading(false)
         }
-        return response.jobReports
+        return response.jobReport
     }
 
     const getReports = async () => {

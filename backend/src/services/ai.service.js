@@ -1,6 +1,7 @@
 const {GoogleGenAI} = require("@google/genai")
 const z = require("zod")
 const {zodToJsonSchema} = require("zod-to-json-schema")
+const puppeteer = require("puppeteer")
 
 
 const ai = new GoogleGenAI({
@@ -96,10 +97,42 @@ STRICT RULES:
     return JSON.parse(response.text)
 }
 
+async function generatePdfFromHtml(htmlContent){
+  const browser = await puppeteer.launch()
+  const page = await browser.newPage()
+  await page.setContent(htmlContent, { waitUntil: "networkidle0" })
+  const pdfBuffer = await page.pdf({ format: "A4" })
+  await browser.close()
+  return pdfBuffer       
+}
 
 
+//ai se html and puppeteer se pdf
+async function generateResumePdf({resume, selfDescription, jobDescription}){
+const resumePdfSchema = z.object({
+  html:z.string().describe("The HTML content of the resume which can be converted to PDF using puppeteer")
+})
+ const prompt = `Generate resume in HTML format based on the following information:
+Resume: ${resume}
+Self Description: ${selfDescription}
+Job Description: ${jobDescription}
+
+the response shouldbe a JSON object with a single field "html" which contains the HTML content of the resume which can be converted to PDF using puppeteer. The HTML should be well structured and formatted, suitable for conversion to a professional resume PDF.
+`
+const response = await ai.models.generateContent({
+model: "gemini-3-flash-preview",
+contents: prompt,
+config: {
+    responseMimeType: "application/json",
+    responseSchmema: zodToJsonSchema(resumePdfSchema),
+}
+})
+const jsonContent = JSON.parse(response.text)
+const pdfBuffer = await generatePdfFromHtml(jsonContent.html)
+return pdfBuffer
+}
 module.exports = 
-    generateInterviewReport
+   { generateInterviewReport, generateResumePdf}
 
-
+  
     
