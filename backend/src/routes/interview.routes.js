@@ -26,6 +26,12 @@ interviewRouter.get("/report/:interviewId", authMiddleware.authUser, interviewCo
  */
 interviewRouter.get("/", authMiddleware.authUser, interviewController.getAllInterviewReportsController)
 
+/**
+ * @GET /api/interview/resume/pdf
+ * @description Generate resume PDF based on the candidate's resume content and self description
+ * @access Private
+ */
 
+interviewRouter.post("/resume/pdf/:interviewReportId", authMiddleware.authUser, interviewController.generateResumePdfController)
 
 module.exports = interviewRouter

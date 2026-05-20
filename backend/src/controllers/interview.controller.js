@@ -66,6 +66,19 @@ async function getAllInterviewReportsController(req, res){
 /**
  * @description controller to generate resume pdf based on user input and return the pdf buffer to the client
  */
+async function generateResumePdfController(req, res){
+    const {interviewReportId  } = req.params
+    const jobReport = await jobReportModel.findById(interviewReportId)
+    if (!jobReport) {
+        return res.status(404).json({ message: "Interview report not found" })
+    }
+    const {resume, jobDescription, selfDescription} = jobReport
+    const pdfBuffer = await generateResumePdf({resume, jobDescription, selfDescription})
+    res.set({
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename=resume_${interviewReportId}.pdf`
+    })                     
+    res.send(pdfBuffer)
+}
 
-
-module.exports = { generateInterviewReportController, getInterviewReportByIdController, getAllInterviewReportsController }
+module.exports = { generateInterviewReportController, getInterviewReportByIdController, getAllInterviewReportsController, generateResumePdfController  }
