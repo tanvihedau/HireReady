@@ -43,6 +43,13 @@ const Home = () => {
     <div className="home-page">
       {/* Page Header */}
       <header className="page-header">
+        <button
+          type="button"
+          className="logout-btn"
+          onClick={onLogout}
+        >
+          Log out
+        </button>
         <h1>
           Create Your Custom <span className="highlight">Interview Plan</span>
         </h1>
@@ -50,7 +57,6 @@ const Home = () => {
           Let our AI analyze the job requirements and your unique profile to
           build a winning strategy.
         </p>
-        <button onClick={onLogout}>Log out</button>
       </header>
 
       {/* Main Card */}
