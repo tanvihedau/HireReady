@@ -2,6 +2,12 @@
 
 HireReady is a full-stack application designed to help job seekers ace their interviews. By leveraging AI, the platform analyzes job descriptions and user resumes to generate personalized interview plans, including technical and behavioral questions, a preparation roadmap, and a match score.
 
+## Live Demo
+
+🔗 [Open HireReady](https://hire-ready-ruby.vercel.app)
+
+> The backend runs on a free server, so the first request may take about a minute.
+
 ## 🚀 Features
 
 - **AI Interview Plan Generation**: Paste a job description and upload your resume to get a custom strategy.
