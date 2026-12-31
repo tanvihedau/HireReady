@@ -2,9 +2,11 @@ import React, { useState, useRef } from "react";
 import "../style/home.scss";
 import { useInterview } from "../hooks/useInterview";
 import { useNavigate } from "react-router-dom";
+import {useAuth} from "../../auth/hooks/useAuth";
 
 const Home = () => {
   const { loading, generateReport } = useInterview();
+  const { handleLogout } = useAuth();
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
 
@@ -24,6 +26,12 @@ const Home = () => {
 
    navigate(`/interview/${data._id}`) //navigate to the report page with the generated report id
   };
+
+  const onLogout = async () => {
+    await handleLogout();
+    navigate("/login");
+  };
+
   if (loading) {
     return (
       <main className="loading-screen">
@@ -42,6 +50,7 @@ const Home = () => {
           Let our AI analyze the job requirements and your unique profile to
           build a winning strategy.
         </p>
+        <button onClick={onLogout}>Log out</button>
       </header>
 
       {/* Main Card */}
